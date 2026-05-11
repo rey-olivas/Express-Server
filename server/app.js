@@ -1,10 +1,18 @@
-// import files and packages up here
+const express = require('express');
+const morgan = require('morgan');
 
+var app = express();
 
-// create your express server below
-var app;
+// Morgan middleware for HTTP request logging
+app.use(morgan('dev'));
 
-// add your routes and middleware below
+app.get('/', (req, res) => {
+    res.status(200).sendFile('./index.js', { root: __dirname });
+});
 
-// finally export the express application
+app.get('/data', (req, res) => {
+    res.sendFile('./data.json', { root: __dirname });
+});
+
 module.exports = app;
+app.listen(8080);
